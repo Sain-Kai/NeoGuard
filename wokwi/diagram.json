@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "author": "OpenAI",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -140,
+      "left": 290,
+      "attrs": {
+        "temperature": "36.4",
+        "humidity": "46"
+      }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds1",
+      "top": 20,
+      "left": 290,
+      "attrs": {
+        "temperature": "36.8"
+      }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas1",
+      "top": 180,
+      "left": 290,
+      "attrs": {
+        "ppm": "400",
+        "threshold": "4.4"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 340,
+      "left": 290,
+      "attrs": {
+        "label": "Distress",
+        "key": "D",
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz1",
+      "top": 40,
+      "left": 520,
+      "attrs": {
+        "mode": "smooth",
+        "volume": "1.0"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledAlarm",
+      "top": 160,
+      "left": 520,
+      "attrs": {
+        "color": "red",
+        "label": "Alarm"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledFan",
+      "top": 250,
+      "left": 520,
+      "attrs": {
+        "color": "green",
+        "label": "Fan"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 350,
+      "left": 520,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPullup",
+      "top": 70,
+      "left": 430,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rAlarm",
+      "top": 160,
+      "left": 430,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rFan",
+      "top": 250,
+      "left": 430,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:3V3", "dht1:VCC", "red", []],
+    ["esp:GND", "dht1:GND", "black", []],
+    ["esp:D15", "dht1:SDA", "green", []],
+
+    ["esp:3V3", "ds1:VCC", "red", []],
+    ["esp:GND", "ds1:GND", "black", []],
+    ["esp:D4", "ds1:DQ", "green", []],
+    ["esp:D4", "rPullup:1", "green", []],
+    ["rPullup:2", "esp:3V3", "red", []],
+
+    ["esp:VIN", "gas1:VCC", "red", []],
+    ["esp:GND", "gas1:GND", "black", []],
+    ["esp:D34", "gas1:AO", "orange", []],
+    ["esp:D35", "gas1:DO", "yellow", []],
+
+    ["esp:D13", "btn1:1.l", "blue", []],
+    ["btn1:2.l", "esp:GND", "black", []],
+
+    ["esp:D27", "buzz1:2", "purple", []],
+    ["buzz1:1", "esp:GND", "black", []],
+
+    ["esp:D2", "rAlarm:1", "red", []],
+    ["rAlarm:2", "ledAlarm:A", "red", []],
+    ["ledAlarm:C", "esp:GND", "black", []],
+
+    ["esp:D26", "rFan:1", "green", []],
+    ["rFan:2", "ledFan:A", "green", []],
+    ["ledFan:C", "esp:GND", "black", []],
+
+    ["esp:D18", "servo1:PWM", "orange", []],
+    ["esp:VIN", "servo1:V+", "red", []],
+    ["esp:GND", "servo1:GND", "black", []]
+  ]
+}

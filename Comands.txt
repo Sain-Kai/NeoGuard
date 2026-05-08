@@ -1,0 +1,22 @@
+
+
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+CASE 1:
+{
+  "temperature": 36.8,
+  "humidity": 48,
+  "gas": 900,
+  "skin_temp": 36.9,
+  "distress": false
+}
+
+CASE 2:
+{
+  "temperature": 36,
+  "humidity": 45,
+  "gas": 800,
+  "skin_temp": 36.5,
+  "distress": true
+}

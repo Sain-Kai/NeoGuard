@@ -1,0 +1,148 @@
+{
+  "info": {
+    "name": "Incubator AI API",
+    "_postman_id": "d41d8cd9-0000-4e00-8000-incubatorai",
+    "description": "Postman collection for neonatal incubator AI backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/health/",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Incubator Analyze",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"temperature\": 39.2,\n  \"humidity\": 74,\n  \"gas\": 3200,\n  \"skin_temp\": 37.8,\n  \"distress\": true,\n  \"cry_type\": \"distress\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/incubator/analyze/",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "incubator",
+            "analyze"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Audio Classify",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "audio",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/audio/classify/",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "audio",
+            "classify"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Full Assess",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "temperature",
+              "type": "text",
+              "value": "37.4"
+            },
+            {
+              "key": "humidity",
+              "type": "text",
+              "value": "48"
+            },
+            {
+              "key": "gas",
+              "type": "text",
+              "value": "900"
+            },
+            {
+              "key": "skin_temp",
+              "type": "text",
+              "value": "36.8"
+            },
+            {
+              "key": "distress",
+              "type": "text",
+              "value": "false"
+            },
+            {
+              "key": "cry_type",
+              "type": "text",
+              "value": "normal"
+            },
+            {
+              "key": "audio",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/full/assess/",
+          "protocol": "http",
+          "host": [
+            "127.0.0.1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "full",
+            "assess"
+          ]
+        }
+      }
+    }
+  ]
+}
